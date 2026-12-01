@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Bowl Finder | Playa Bowls Rogers</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10,21 +10,25 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bowl Finder">
 <meta name="theme-color" content="#38bff1">
-<link rel="apple-touch-icon" href="app-icon-180.png?v=13">
-<link rel="apple-touch-icon" sizes="152x152" href="app-icon-152.png?v=13">
-<link rel="apple-touch-icon" sizes="167x167" href="app-icon-167.png?v=13">
-<link rel="apple-touch-icon" sizes="180x180" href="app-icon-180.png?v=13">
+<link rel="apple-touch-icon" href="app-icon-180.png?v=14">
+<link rel="apple-touch-icon" sizes="152x152" href="app-icon-152.png?v=14">
+<link rel="apple-touch-icon" sizes="167x167" href="app-icon-167.png?v=14">
+<link rel="apple-touch-icon" sizes="180x180" href="app-icon-180.png?v=14">
 <link rel="icon" type="image/png" href="../img/playa-logo-96.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=13">
+<link rel="stylesheet" href="app.css?v=14">
 </head>
 <body>
-<div id="app" aria-live="polite"></div>
+<div id="app"></div>
+<div class="idle" id="idle" role="alertdialog" aria-modal="true" aria-labelledby="idle-h" aria-describedby="idle-p" hidden>
+  <div class="idle-card"><h2 id="idle-h">Still there?</h2><p id="idle-p">This screen starts over in 30 seconds.</p>
+  <button type="button" class="btn" id="idle-keep">Keep going</button></div>
+</div>
 <noscript>The Bowl Finder needs JavaScript turned on.</noscript>
-<script src="menu.js?v=13"></script>
-<script src="finder.js?v=13"></script>
-<script src="app.js?v=13"></script>
+<script src="menu.js?v=14"></script>
+<script src="finder.js?v=14"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

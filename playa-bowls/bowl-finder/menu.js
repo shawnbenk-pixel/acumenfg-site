@@ -46,7 +46,7 @@
        "pick" bases show on the base screen. "family" files a blend under a pick base. */
     bases: {
       acai:    { name: "Acai", desc: "Brazilian Amazon berry. Tastes like blueberry with a hint of cacao.", color: "#4b2a63", strip: "#8d5bb5", ink: "#fff", photo: "8th-ave", pick: true, contains: [] },
-      pitaya:  { name: "Pitaya", desc: "Dragon fruit from Nicaragua. Tastes like strawberry kiwi.", color: "#e0218a", strip: "#e456da", ink: "#fff", photo: "pink-flamingo", pick: true, contains: [] },
+      pitaya:  { name: "Pitaya", desc: "Dragon fruit from Nicaragua. Tastes like strawberry kiwi.", color: "#e0218a", strip: "#e456da", ink: "#09283f", photo: "pink-flamingo", pick: true, contains: [] },
       coconut: { name: "Coconut", desc: "Young organic coconut from Thailand, blended with banana.", color: "#efe8da", strip: "#8feef8", photo: "coco-bowl", pick: true, contains: ["banana"] },
       mango:   { name: "Mango", desc: "Alphonso mangoes from India.", color: "#f7b52c", strip: "#f6a23c", photo: "mango-berry", pick: true, contains: [] },
       green:   { name: "Green", desc: "Kale, banana, pineapple and coconut milk.", color: "#7ab648", strip: "#c1ff72", photo: "ocean-ave", pick: true, contains: ["banana", "pineapple"] },

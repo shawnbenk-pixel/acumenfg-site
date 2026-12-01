@@ -2,7 +2,8 @@
 (function () {
   var M = window.PLAYA_MENU, F = window.PLAYA_FINDER;
   var app = document.getElementById("app");
-  var IDLE_MS = 90000; // back to the start screen after 90 seconds with no touch
+  var IDLE_MS = 90000; // after 90 seconds with no touch the shop iPad asks "Still there?"
+  var WARN_MS = 30000; // and starts over 30 seconds after that if nobody answers
   var state = fresh();
   var idleTimer = null;
 
@@ -55,6 +56,9 @@
     return '<img src="../img/menu/' + name + '.webp" alt="' + esc(alt) + '" width="264" height="264">';
   }
 
+  /* Said to a screen reader; sighted guests get the check and the strike-through. */
+  function pillNote(cls) { return cls === "hit" ? '<span class="sr">, one you like</span>' : (cls === "off" ? '<span class="sr">, left off</span>' : ""); }
+
   function stripStyle(bg, ink) { return 'style="background:' + bg + ";color:" + (ink || "#303030") + '"'; }
 
   function chipGroups(kind) {
@@ -86,7 +90,7 @@
   }
 
   function startScreen() {
-    return '<div class="screen home"><div class="frame"></div><div class="home-inner"><div class="home-copy">' +
+    return '<div class="screen home"><div class="frame"></div><main class="home-inner"><div class="home-copy">' +
       '<div class="home-row">' + LOGO + '<h1 class="h">Find your<br>bowl</h1></div>' +
       '<span class="pill">Bowls + smoothies</span>' +
       '<p class="home-sub">Tell us what you like.<br>We pick your top 3.</p>' +
@@ -94,7 +98,7 @@
       '<button type="button" class="btn btn-big btn-white" data-act="start" data-mode="smoothie">Find my smoothie' + ARROW + "</button></div>" +
       '<p class="home-fine">Playa Bowls Rogers</p></div>' +
       '<div class="stickers" aria-hidden="true">' + sticker("s1", "electric-mermaid", "") + sticker("s2", "nutella-bowl", "") +
-      sticker("s3", "s-pink-pitaya", "") + "</div></div></div>";
+      sticker("s3", "s-pink-pitaya", "") + "</div></main></div>";
   }
 
   function basesScreen() {
@@ -143,7 +147,7 @@
     var all = (isOatmeal ? [] : ["granola"]).concat(b.on);
     var pills = all.map(function (k) {
       var cls = has(p.remove, k) ? "off" : (has(p.loved, k) ? "hit" : "");
-      return '<li class="' + cls + '">' + esc(label(k)) + "</li>";
+      return '<li class="' + cls + '">' + esc(label(k)) + pillNote(cls) + "</li>";
     }).join("");
     var notes = "";
     if (p.remove.length) notes += '<p class="tell">Order it without ' + esc(F.sentenceList(p.remove, M.labels)) + ".</p>";
@@ -158,7 +162,8 @@
     var pills = s.in.map(function (k) {
       var tags = SMOOTHIE_TAG[k] || [k];
       var hit = tags.some(function (t) { return has(p.loved, t); });
-      return '<li class="' + (has(p.remove, k) ? "off" : (hit ? "hit" : "")) + '">' + esc(label(k)) + "</li>";
+      var cls = has(p.remove, k) ? "off" : (hit ? "hit" : "");
+      return '<li class="' + cls + '">' + esc(label(k)) + pillNote(cls) + "</li>";
     }).join("");
     var notes = "";
     if (p.swap) notes += '<p class="tell">Order it with ' + esc(label(p.swap.to)) + " in place of " + esc(label(p.swap.from)) + ".</p>";
@@ -192,11 +197,15 @@
 
   var SCREENS = { start: startScreen, bases: basesScreen, loves: lovesScreen, avoids: avoidsScreen, results: resultsScreen };
 
-  function render() {
+  /* A new screen replaces the old one, so keyboard and screen reader focus goes to its headline.
+     The first paint leaves focus alone. */
+  function render(first) {
     app.innerHTML = SCREENS[state.screen]();
     var body = app.querySelector(".body");
     if (body) body.scrollTop = 0;
     window.scrollTo(0, 0);
+    var h = app.querySelector("h1");
+    if (h && !first) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
   }
 
   function go(delta) {
@@ -239,17 +248,51 @@
 
   /* The shop iPad goes back to the start for the next guest. A guest's own phone keeps their picks. */
   var PHONE = window.matchMedia ? window.matchMedia("(max-width:700px),(max-height:500px)") : null;
+  var idleEl = document.getElementById("idle"), idleKeep = document.getElementById("idle-keep");
+  var warnTimer = null, lastFocus = null;
+
+  /* Pinch zoom is allowed. Before the next guest, put the page back to full size: narrowing the
+     viewport's maximum scale for a moment makes Safari drop the zoom. */
+  var VIEWPORT = document.querySelector('meta[name="viewport"]'), VIEWPORT_BASE = VIEWPORT ? VIEWPORT.getAttribute("content") : "";
+  function unzoom() {
+    if (!VIEWPORT) return;
+    VIEWPORT.setAttribute("content", VIEWPORT_BASE + ",maximum-scale=1");
+    setTimeout(function () { VIEWPORT.setAttribute("content", VIEWPORT_BASE); }, 400);
+  }
+
+  function hideWarn() {
+    if (idleEl.hidden) return;
+    idleEl.hidden = true;
+    clearTimeout(warnTimer);
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  }
+  function showWarn() {
+    lastFocus = document.activeElement;
+    idleEl.hidden = false;
+    idleKeep.focus();
+    warnTimer = setTimeout(function () {
+      idleEl.hidden = true;
+      state = fresh(); render(); unzoom();
+    }, WARN_MS);
+  }
+  /* The guest is warned and can keep going as many times as they like; nothing is lost without the warning. */
   function resetIdle() {
     clearTimeout(idleTimer);
     idleTimer = setTimeout(function () {
       if (PHONE && PHONE.matches) return;
-      if (state.screen !== "start") { state = fresh(); render(); }
+      if (state.screen === "start") { unzoom(); return; }
+      showWarn();
     }, IDLE_MS);
   }
   ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, resetIdle, { passive: true }); });
+  idleEl.addEventListener("click", function () { hideWarn(); resetIdle(); });
+  document.addEventListener("keydown", function (e) {
+    if (idleEl.hidden) return;
+    if (e.key === "Tab") { e.preventDefault(); idleKeep.focus(); }
+    else if (e.key === "Escape") { hideWarn(); }
+  });
 
-  /* Keep the page from zooming or rubber-banding on a shared iPad. */
-  document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+  /* Keep the page from rubber-banding or zooming on a double tap on a shared iPad. */
   document.addEventListener("dblclick", function (e) { e.preventDefault(); });
   document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 
@@ -257,6 +300,6 @@
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   }
 
-  render();
+  render(true);
   resetIdle();
 })();

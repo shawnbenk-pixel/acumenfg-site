@@ -2,7 +2,7 @@
 :root{
   --blue:#38bff1;--sky:#93d1ef;--aqua:#35dbff;--pink:#e456da;--yellow:#fdfa2a;--lime:#c1ff72;
   --ink:#303030;--ink-soft:#5b6166;--paper:#f2f6f4;--white:#fff;--teal:#006382;--navy:#09283f;
-  --line:#dbe6ea;
+  --line:#dbe6ea;--focus:#b81fa6;
   --display:"Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;
   --body:"Nunito",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
   --r:18px;--shadow:0 10px 30px rgba(9,40,63,.08);
@@ -16,7 +16,9 @@ a:hover{color:var(--navy)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4.5vw,56px)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--yellow);color:var(--ink);padding:8px 14px;border-radius:999px;font-weight:800;z-index:100}
 .skip:focus{left:12px}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+/* --focus is 3:1 or better on white, on the paper panel and on the sky end of the plain hero; the navy hero and footer keep the brighter pink */
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.hero:not(.hero-plain) :focus-visible,.foot :focus-visible{outline-color:var(--pink)}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;letter-spacing:-.01em}
 h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:.9rem}
 h3{font-size:1.25rem;margin:1.4rem 0 .4rem}
@@ -58,7 +60,7 @@ p{margin-bottom:1rem}
 .btn-ghost:hover{background:rgba(255,255,255,.14);border-color:#fff;color:#fff}
 .hero-plain{background:linear-gradient(135deg,var(--sky) 0%,var(--paper) 70%);color:var(--ink);min-height:0;align-items:center}
 .hero-plain h1{color:var(--ink);font-size:clamp(2rem,4.6vw,3.4rem)}
-.hero-plain .lede{color:var(--ink-soft)}
+.hero-plain .lede{color:#454b50}
 .hero-plain .hero-inner{padding-top:40px;padding-bottom:44px}
 .hero-plain .btn-ghost{color:var(--ink);border-color:var(--ink)}
 .crumbs{font-size:.82rem;margin-bottom:1.2rem}
@@ -66,7 +68,7 @@ p{margin-bottom:1rem}
 .crumbs li+li::before{content:"/";opacity:.55;margin-right:.4em}
 .crumbs a{color:inherit;text-decoration:none;opacity:.85}
 .crumbs a:hover{text-decoration:underline;opacity:1}
-.hero-plain .crumbs a{color:var(--teal)}
+.hero-plain .crumbs a{color:#004e66;opacity:1}
 
 /* fact strip */
 .facts{background:var(--yellow);color:var(--ink)}
@@ -176,7 +178,7 @@ p{margin-bottom:1rem}
 .co-info .prose p{font-size:1rem}
 .co-info .prose p:last-child{margin-bottom:0}
 
-.co{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:clamp(24px,3.4vw,44px);align-items:start;scroll-margin-top:84px;line-height:1.45;accent-color:var(--teal);caret-color:var(--teal);--edge:#7d949e;--rule:#cfdce1;--bad:#a8221b;--bad-bg:#fdecea}
+.co{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:clamp(24px,3.4vw,44px);align-items:start;scroll-margin-top:84px;line-height:1.45;accent-color:var(--teal);caret-color:var(--teal);--edge:#6c848f;--rule:#cfdce1;--bad:#a8221b;--bad-bg:#fdecea}
 .co ::selection,.co-dlg ::selection{background:var(--yellow);color:var(--ink)}
 .co h2{font-size:1.5rem;margin:0}
 .co h2:focus,.co-dlg h2:focus{outline:0}
@@ -207,7 +209,7 @@ p{margin-bottom:1rem}
 .co-count{font-size:.9rem;font-weight:700;color:var(--ink-soft);margin:0}
 .co-sort{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 2px 0 12px;margin-left:auto;border:1.5px solid var(--rule);border-radius:999px;background:var(--white);font-size:.88rem;font-weight:700;color:var(--ink-soft);cursor:pointer;white-space:nowrap;transition:border-color .15s}
 .co-sort:hover{border-color:var(--navy)}
-.co-sort:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+.co-sort:focus-within{outline:3px solid var(--focus);outline-offset:2px}
 .co-sort svg{flex:none;color:var(--ink)}
 .co-sort select{font:inherit;font-weight:800;color:var(--ink);height:34px;padding:0 30px 0 2px;border:0;border-radius:999px;cursor:pointer;appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23303030' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/14px}
 .co-sort select:focus{outline:0}
@@ -247,8 +249,8 @@ p{margin-bottom:1rem}
 .co-seg label{position:relative;display:block;cursor:pointer}
 .co-seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .co-seg span{display:block;padding:6px 14px;border-radius:999px;font-size:.86rem;font-weight:700;line-height:1.3;text-align:center;color:var(--ink-soft);white-space:nowrap;transition:background .15s,color .15s}
-.co-seg input:checked+span{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(9,40,63,.18)}
-.co-seg input:focus-visible+span{outline:3px solid var(--pink);outline-offset:1px}
+.co-seg input:checked+span{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.co-seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
 .co-seg input[value="-1"]:checked+span{background:var(--bad);color:#fff;box-shadow:none}
 .co-seg input[value="1"]:checked+span{background:var(--teal);color:#fff;box-shadow:none}
 .co-seg-sm span{padding:3px 10px;font-size:.78rem}
@@ -363,7 +365,7 @@ p{margin-bottom:1rem}
 
 /* item editor */
 html.co-lock{overflow:hidden}
-.co-dlg{border:0;padding:0;margin:auto;border-radius:var(--r);width:min(600px,calc(100vw - 32px));max-width:none;max-height:min(860px,calc(100dvh - 32px));background:var(--white);color:var(--ink);line-height:1.45;box-shadow:0 24px 60px rgba(9,40,63,.3);overflow:hidden;accent-color:var(--teal);caret-color:var(--teal);--edge:#7d949e;--rule:#cfdce1;--bad:#a8221b}
+.co-dlg{border:0;padding:0;margin:auto;border-radius:var(--r);width:min(600px,calc(100vw - 32px));max-width:none;max-height:min(860px,calc(100dvh - 32px));background:var(--white);color:var(--ink);line-height:1.45;box-shadow:0 24px 60px rgba(9,40,63,.3);overflow:hidden;accent-color:var(--teal);caret-color:var(--teal);--edge:#6c848f;--rule:#cfdce1;--bad:#a8221b}
 .co-dlg[open]{display:flex;animation:co-in .22s cubic-bezier(.16,1,.3,1)}
 .co-dlg::backdrop{background:rgba(9,40,63,.55)}
 @keyframes co-in{from{opacity:0;transform:translateY(14px)}}
@@ -399,7 +401,7 @@ html.co-lock{overflow:hidden}
 .co-chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
 .co-chip input:checked+span::before{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px);align-self:center}
 .co-chip input:checked+span small{color:rgba(255,255,255,.88)}
-.co-chip input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.co-chip input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
 .co-d-lab{display:flex;flex-direction:column;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);font-weight:800;font-size:.9rem}
 .co-d-lab em{font-style:normal;font-weight:600;color:var(--ink-soft)}
 .co-d-lab input,.co-d-lab textarea{font:inherit;font-weight:400;min-height:46px;padding:10px 12px;border:1.5px solid var(--edge);border-radius:10px;color:var(--ink);width:100%}
