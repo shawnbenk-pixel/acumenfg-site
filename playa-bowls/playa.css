@@ -461,6 +461,19 @@ html.co-lock{overflow:hidden}
 @media (max-width:420px){
   .co-tabs small{display:none}
 }
+.co-inapp #co-print,.co-inapp #co-print2,.co-inapp #co-done-print{display:none}
+/* Phones. Text boxes at 16px so iOS does not zoom the page on focus, and jumps that land below the taller header. */
+@media (max-width:760px){
+  .co-search input,.co-sort select,.co-label,.co-qty input,.co-d-lab input,.co-d-lab textarea{font-size:16px}
+  .co,.co-cart{scroll-margin-top:var(--co-head,140px)}
+  /* A short heading so the menu starts on the first screen. */
+  .hero-plain:has(+ .co-sec){min-height:0}
+  .hero-plain:has(+ .co-sec) .hero-inner{padding-top:16px;padding-bottom:18px}
+  .co-sort span{display:none}
+  .hero-plain:has(+ .co-sec) .kicker{margin-bottom:.5rem}
+  .hero-plain:has(+ .co-sec) .lede{font-size:.95rem;line-height:1.45;margin-top:.5rem}
+  .co-sec{padding-top:20px}
+}
 @media (max-width:380px){
   .co-tabs button{font-size:.94rem}
   .co-sort span{display:none}
